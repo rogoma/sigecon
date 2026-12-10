@@ -1034,6 +1034,7 @@ class ItemsContractsController extends Controller
     // Filtrar los ítems por contract_id y component_id
     $items = ItemContract::where('contract_id', $contractId)
                  ->where('component_id', $componentId)
+                 ->orderBy('id')
                  ->get();
 
     // Verificar si hay ítems para el componente
@@ -1046,6 +1047,10 @@ class ItemsContractsController extends Controller
     $tot_price_mat = 0;
 
     foreach ($items as $item) {
+        // Las filas de sub-ítem (rubro_id 9999) son títulos, no suman
+        if ($item->rubro_id == '9999') {
+            continue;
+        }
         $tot_price_mo += ($item->unit_price_mo * $item->quantity);
         $tot_price_mat += ($item->unit_price_mat * $item->quantity);
     }

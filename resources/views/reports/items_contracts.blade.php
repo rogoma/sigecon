@@ -42,6 +42,10 @@
             text-align: right;
             white-space: nowrap;
         }
+        .subitem {
+            font-size: 10px;
+            font-weight: bold;
+        }
         .total td {
             font-size: 9px;
             font-weight: bold;
@@ -56,8 +60,8 @@
     </style>
 </head>
 <body>
-    <h5>Contrato: {{ $contract->description }} - {{ $contract->provider->description }} </h5>
-    <h5>Sub-Componente: {{ $items[0]->component->description }}</h5>
+    <h5>Llamado: {{ $contract->description . ' - ' . $contract->modality->description . ' - Contrato N° ' . $contract->number_year . ' - ' . $contract->provider->description }}</h5>
+    <h5 style="color: red;">Detalle de Rubros de Componente: {{ $items[0]->component->description }}</h5>
 
     <table>
         <thead>
@@ -73,20 +77,29 @@
         <tbody>
             @foreach ($items as $item)
                 <tr>
-                    <td class="center">{{ $item->item_number }}</td>
-                    <td>{{ $item->rubro->code }} - {{ $item->rubro->description }}</td>
-                    <td class="num">{{ $item->quantity }}</td>
-                    <td class="center">{{ $item->rubro->orderPresentations->description }}</td>
-                    <td class="num">{{ number_format($item->unit_price_mo, '0', ',', '.') }}</td>
-                    <td class="num">{{ number_format($item->unit_price_mat, '0', ',', '.') }}</td>
+                    @if ($item->rubro_id == '9999')
+                        <td></td>
+                        <td class="subitem">{{ $item->subitem->description }}</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    @else
+                        <td class="center">{{ $item->item_number }}</td>
+                        <td>{{ $item->rubro->code }} - {{ $item->rubro->description }}</td>
+                        <td class="center">{{ $item->quantity }}</td>
+                        <td class="center">{{ $item->rubro->orderPresentations->description }}</td>
+                        <td class="center">{{ number_format($item->unit_price_mo, '0', ',', '.') }}</td>
+                        <td class="center">{{ number_format($item->unit_price_mat, '0', ',', '.') }}</td>
+                    @endif
                 </tr>
             @endforeach
         </tbody>
         <tfoot>
             <tr class="total">
                 <td colspan="4" class="num">TOTALES:</td>
-                <td class="num">{{ number_format($tot_price_mo, '0', ',', '.') }}</td>
-                <td class="num">{{ number_format($tot_price_mat, '0', ',', '.') }}</td>
+                <td class="center">{{ number_format($tot_price_mo, '0', ',', '.') }}</td>
+                <td class="center">{{ number_format($tot_price_mat, '0', ',', '.') }}</td>
             </tr>
         </tfoot>
     </table>
