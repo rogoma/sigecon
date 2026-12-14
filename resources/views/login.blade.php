@@ -2,12 +2,12 @@
 <html lang="es">
 <meta http-equiv="content-type" content="text/html;charset=UTF-8" />
 <head>
-    <title>SIGECON</title>
+    <title>SISOE 2.0</title>
 
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="description" content="SIGECON" />
+    <meta name="description" content="SISOE" />
     <meta name="robots" content="noindex, nofollow">
     <meta name="author" content="Rodolfo González" />
 
@@ -51,11 +51,11 @@
 
                                 <div class="row">
                                     <div class="col-md-12 col-lg-6">
-                                        <img src="{{ asset('img/mspbs-logo.png') }}" width="100%" alt="SIGECON - MSPBS">
+                                        <img src="{{ asset('img/mspbs-logo.png') }}" width="100%" alt="SISOE - MSPBS">
                                     </div>
                                     <div class="col-md-12 col-lg-6 p-t-30">
-                                        <h3 class="text-center mt-2">SIGECON</h3>
-                                        <h4 class="text-center text-mute">Sistema de Gestión de Contratos y Ordenes de Ejecución de Obras</h4>
+                                        <h3 class="text-center mt-2">SISOE</h3>
+                                        <h4 class="text-center text-mute">Sistema de Gestión de Contratos y Órdenes de Ejecución de Componentes y Rubros de Obras</h4>
                                         <hr class="mb-4">
 
                                         <div class="form-group">

@@ -94,14 +94,17 @@
                     @endif
                 </tr>
             @endforeach
-        </tbody>
-        <tfoot>
+            {{-- Los totales van al final del tbody: un tfoot se repetiría en cada página del PDF --}}
             <tr class="total">
                 <td colspan="4" class="num">TOTALES:</td>
                 <td class="center">{{ number_format($tot_price_mo, '0', ',', '.') }}</td>
                 <td class="center">{{ number_format($tot_price_mat, '0', ',', '.') }}</td>
             </tr>
-        </tfoot>
+            <tr class="total">
+                <td colspan="4" class="num">TOTAL GENERAL:</td>
+                <td colspan="2" class="center">{{ number_format($tot_price_mo + $tot_price_mat, '0', ',', '.') }}</td>
+            </tr>
+        </tbody>
     </table>
 </body>
 </html>

@@ -163,7 +163,11 @@ class OrdersEjecsController extends Controller
             ->pluck('component_id'); // Extrae solo los IDs de los componentes
 
         // Obtener los componentes filtrados por los IDs obtenidos
-        if ($request->user()->position->id == 11) { //Fiscal de Geología id 11
+        if ($contract->provider_id == 5) { // Proveedor 5: solo CONEXIONES INTRAPREDIALES
+            $components = Component::whereIn('id', $componentIds)
+                ->where('id', 33) // 1-CONEXIONES INTRAPREDIALES
+                ->get();
+        } elseif ($request->user()->position->id == 11) { //Fiscal de Geología id 11
             $components = Component::whereIn('id', $componentIds)
                 ->whereIn('id', [1, 2]) // Filtra los IDs 1 y 2 (Componentes 1.1 Pozo A y 1.2 Pozo B)
                 ->orderBy('id')
@@ -394,7 +398,11 @@ class OrdersEjecsController extends Controller
             ->pluck('component_id'); // Extrae solo los IDs de los componentes
 
         // Obtener los componentes filtrados por los IDs obtenidos
-        if ($request->user()->position->id == 11) { //Fiscal de Geología id 11
+        if ($contract->provider_id == 5) { // Proveedor 5: solo CONEXIONES INTRAPREDIALES
+            $components = Component::whereIn('id', $componentIds)
+                ->where('id', 33) // 1-CONEXIONES INTRAPREDIALES
+                ->get();
+        } elseif ($request->user()->position->id == 11) { //Fiscal de Geología id 11
             $components = Component::whereIn('id', $componentIds)
                 ->whereIn('id', [1, 2]) // Filtra los IDs 1 y 2 (Componentes 1.1 Pozo A y 1.2 Pozo B)
                 ->orderBy('id')

@@ -115,13 +115,15 @@
                                             </tbody>                                            
                                                 
                                             <tfoot>
-                                                {{-- <tr>
-                                                    <td colspan="4"></td>
-                                                    <td style="font-size: 16px; font-weight: bold; color: red; background-color: yellow;">TOTALES:</td>
-                                                    <td style="font-size: 16px; font-weight: bold; color: red; background-color: yellow; text-align: center;">{{ number_format($tot_price_mo, '0', ',', '.') }}</td>
-                                                    <td style="font-size: 16px; font-weight: bold; color: red; background-color: yellow; text-align: center;">{{ number_format($tot_price_mat, '0', ',', '.') }}</td>
-                                                    <td colspan="3"></td>
-                                                </tr>                                                 --}}
+                                                <tr style="font-size: 16px; font-weight: bold; color: red; background-color: yellow;">
+                                                    <td colspan="4" style="text-align: right;">TOTALES:</td>
+                                                    <td style="text-align: center;">{{ number_format($tot_price_mo, '0', ',', '.') }}</td>
+                                                    <td style="text-align: center;">{{ number_format($tot_price_mat, '0', ',', '.') }}</td>
+                                                </tr>
+                                                <tr style="font-size: 16px; font-weight: bold; color: red; background-color: yellow;">
+                                                    <td colspan="4" style="text-align: right;">TOTAL GENERAL:</td>
+                                                    <td colspan="2" style="text-align: center;">{{ number_format($tot_price_mo + $tot_price_mat, '0', ',', '.') }}</td>
+                                                </tr>
                                             </tfoot>                                            
                                         </table>                                        
                                         <div class="text-center">
