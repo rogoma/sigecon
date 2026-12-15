@@ -199,6 +199,17 @@ class OrdersEjecsController extends Controller
         9 => [157, 163],
     ];
 
+    // Proveedor => departamentos habilitados (1=Concepción, 2=San Pedro, 5=Caaguazú, 7=Itapúa, 9=Paraguarí)
+    private const TYPE7_PROVIDER_DEPARTMENTS = [
+        1 => [1, 2, 5, 9],
+        5 => [7, 9],
+    ];
+
+    // Proveedor => departamento => distritos (reemplaza a TYPE7_DISTRICTS; 163 = Yaguarón)
+    private const TYPE7_PROVIDER_DISTRICTS = [
+        1 => [9 => [163]],
+    ];
+
     // Distrito => localidades habilitadas (96 = Yhú, 65 = localidad Yhú)
     private const TYPE7_LOCALITIES = [
         96 => [65],
@@ -212,7 +223,9 @@ class OrdersEjecsController extends Controller
     private function departmentsFor($contract)
     {
         if ($this->isType7($contract)) {
-            return Department::whereIn('id', array_keys(self::TYPE7_DISTRICTS))->orderBy('id')->get();
+            $ids = self::TYPE7_PROVIDER_DEPARTMENTS[(int) $contract->provider_id]
+                ?? array_keys(self::TYPE7_DISTRICTS);
+            return Department::whereIn('id', $ids)->orderBy('id')->get();
         }
         return Department::all();
     }
@@ -221,7 +234,13 @@ class OrdersEjecsController extends Controller
     {
         $query = District::where('department_id', $department_id);
         if ($this->isType7($contract)) {
-            $query->whereIn('id', self::TYPE7_DISTRICTS[(int) $department_id] ?? []);
+            $provider = (int) $contract->provider_id;
+            $allowed = self::TYPE7_PROVIDER_DEPARTMENTS[$provider] ?? array_keys(self::TYPE7_DISTRICTS);
+            $ids = in_array((int) $department_id, $allowed)
+                ? (self::TYPE7_PROVIDER_DISTRICTS[$provider][(int) $department_id]
+                    ?? self::TYPE7_DISTRICTS[(int) $department_id] ?? [])
+                : [];
+            $query->whereIn('id', $ids);
         }
         return $query->orderBy('id');
     }
@@ -418,6 +437,8 @@ class OrdersEjecsController extends Controller
         // $components = Component::orderBy('id')->get(); //ordenado por id componente
         $order_states = OrderState::all();
         $departments = $this->departmentsFor($contract);
+        // La orden no guarda el departamento: se obtiene a partir de su distrito (solo para la vista)
+        $order->department_id = optional(District::find($order->district_id))->department_id;
         if ($this->isType7($contract)) {
             // Precarga solo los distritos/localidades habilitados para la orden actual
             $districts = $this->districtsQuery($contract, $order->department_id)->get();
