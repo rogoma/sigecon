@@ -1,0 +1,14 @@
+2026/12/17 13:20:07 [notice] 1#1: using the "epoll" event method
+2026/12/17 13:20:07 [notice] 1#1: nginx/1.26.2
+2026/12/17 13:20:07 [notice] 1#1: built by gcc 13.2.1 20240309 (Alpine 13.2.1_git20240309) 
+2026/12/17 13:20:07 [notice] 1#1: OS: Linux 6.8.0-134-generic
+2026/12/17 13:20:07 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1024:524288
+2026/12/17 13:20:07 [notice] 1#1: start worker processes
+2026/12/17 13:20:07 [notice] 1#1: start worker process 29
+2026/12/17 13:20:07 [notice] 1#1: start worker process 30
+2026/12/17 13:20:07 [notice] 1#1: start worker process 31
+2026/12/17 13:20:07 [notice] 1#1: start worker process 32
+2026/12/17 13:20:07 [notice] 1#1: start worker process 33
+2026/12/17 13:20:07 [notice] 1#1: start worker process 34
+2026/12/17 13:20:07 [notice] 1#1: start worker process 35
+2026/12/17 13:20:07 [notice] 1#1: start worker process 36
